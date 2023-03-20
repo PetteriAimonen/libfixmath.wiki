@@ -6,6 +6,7 @@ The following options can be given to compiler to customize libfixmath for a par
 
   * *FIXMATH_NO_ROUNDING*: Disable rounding. Results may round randomly up or down, i.e. their accuracy is +-1. Runs slightly faster. Note: all rounding in libfixmath (when enabled) uses a "round half away from zero" strategy; there is no support for "round to half even" or other strategies common with floating point formats.
   * *FIXMATH_NO_OVERFLOW*: Disable overflow detection and saturating arithmetic support. Overflowing computations will give garbage results. Runs slightly faster.
+  * *FIXMATH_SATURATING_ARITHMETIC*: Enable arithmetic (+,-,*,/) operators to be overloaded with saturating implementations of the fix16 math functions (ex: fix16_smult). Otherwise, by default, the arithmetic functions are non-saturating. _Note_: If defining, *FIXMATH_SATURATING_ARITHMETIC* should NOT define *FIXMATH_NO_OVERFLOW*.
 
 ### Platform
 
